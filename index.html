@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Conversion Branding Course | Better Day Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#fee2e2',
+                            primary: '#dc2626',
+                            hover: '#b91c1c',
+                            dark: '#7f1d1d',
+                            accent: '#fef2f2',
+                        },
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #fafaf9;
+            color: #1c1917;
+        }
+
+        .red-mesh {
+            background-color: #7f1d1d;
+            background-image:
+                radial-gradient(at 0% 0%, hsla(0, 72%, 20%, 1) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(0, 75%, 35%, 1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(0, 80%, 25%, 1) 0, transparent 50%);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .flip-card {
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 1.5rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .tab-active {
+            background-color: #dc2626;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.3);
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        .hidden-view {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Urgency Bar -->
+    <div id="urgency-bar"
+        class="bg-brand-dark text-white py-2 px-4 text-center text-sm font-medium sticky top-0 z-[60] shimmer">
+        🚨 โอกาสสุดท้าย! เหลือเพียง <span class="text-yellow-400 font-bold" id="seats-left">5</span>
+        ที่นั่งสุดท้ายสำหรับราคา Early Bird | <span id="timer">14:59</span> นาที
+    </div>
+
+    <!-- MAIN LANDING VIEW -->
+    <div id="landing-view">
+        <nav class="w-full z-50 bg-stone-50/90 backdrop-blur-lg border-b border-stone-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-20 items-center">
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="w-10 h-10 bg-brand-primary rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-primary/20">
+                            BD</div>
+                        <div class="text-xl font-bold text-stone-900">
+                            Better Day <span
+                                class="text-brand-primary font-light text-xs block -mt-1 tracking-widest uppercase">Agency</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-wider">
+                        <a href="#portfolio"
+                            class="text-stone-600 hover:text-brand-primary transition-colors">ผลงานแบรนด์</a>
+                        <a href="#curriculum"
+                            class="text-stone-600 hover:text-brand-primary transition-colors">หลักสูตร</a>
+                        <button onclick="showLogin()"
+                            class="text-stone-600 hover:text-brand-primary transition-colors">เข้าสู่ระบบ</button>
+                        <button onclick="showCheckout()"
+                            class="bg-brand-primary text-white px-8 py-3 rounded-full hover:bg-brand-hover transition-all shadow-xl shadow-brand-primary/25">สมัครเรียน</button>
+                    </div>
+                    <div class="md:hidden flex items-center gap-3">
+                        <button onclick="showLogin()" class="text-stone-600 font-bold text-xs">เข้าสู่ระบบ</button>
+                        <button onclick="showCheckout()"
+                            class="bg-brand-primary text-white px-4 py-2 rounded-full text-xs font-bold">สมัครเลย</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <header class="red-mesh min-h-[90vh] flex items-center px-4 relative overflow-hidden">
+            <div class="max-w-5xl mx-auto text-center relative z-10 py-20">
+                <h1 class="text-5xl md:text-8xl font-black text-white leading-none mb-8 tracking-tighter">
+                    STOP GUESSING.<br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-200 to-white">START
+                        BRANDING.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-red-100/80 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
+                    เปลี่ยนธุรกิจที่คุณรักให้กลายเป็นแบรนด์ระดับตำนาน ด้วยศาสตร์ของ <span
+                        class="text-white font-bold underline decoration-brand-primary">Data</span> และศิลปะของ <span
+                        class="text-white font-bold underline decoration-brand-primary">Branding DNA</span>
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <button onclick="showCheckout()"
+                        class="bg-white text-brand-primary px-12 py-5 rounded-full font-black text-xl hover:scale-105 transition-all shadow-2xl shadow-black/20">สมัครเรียนและรับสิทธิ์ทันที</button>
+                    <a href="#portfolio"
+                        class="bg-transparent border-2 border-white/20 text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white/5 transition-all">ดูความสำเร็จของแบรนด์ที่เราดูแล</a>
+                </div>
+
+                <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12 border-t border-white/10 pt-12">
+                    <div class="reveal">
+                        <div class="text-4xl font-black text-white mb-1">8+</div>
+                        <div class="text-red-200/60 text-xs font-bold uppercase tracking-widest">ปีในวงการ</div>
+                    </div>
+                    <div class="reveal">
+                        <div class="text-4xl font-black text-white mb-1">100+</div>
+                        <div class="text-red-200/60 text-xs font-bold uppercase tracking-widest">แบรนด์ที่ปั้นมา</div>
+                    </div>
+                    <div class="reveal">
+                        <div class="text-4xl font-black text-white mb-1">200%</div>
+                        <div class="text-red-200/60 text-xs font-bold uppercase tracking-widest">AVG. ROI GROWTH</div>
+                    </div>
+                    <div class="reveal">
+                        <div class="text-4xl font-black text-white mb-1">DATA</div>
+                        <div class="text-red-200/60 text-xs font-bold uppercase tracking-widest">ขับเคลื่อน 100%</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Success Portfolio -->
+        <section class="py-24 px-4 bg-white" id="portfolio">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
+                    <div class="max-w-2xl">
+                        <h2 class="text-4xl md:text-5xl font-black text-stone-900 mb-6">WE DELIVER <br /><span
+                                class="text-brand-primary underline decoration-8 decoration-brand-primary/20">REAL
+                                IMPACT.</span></h2>
+                        <p class="text-stone-500 text-lg">ไม่ต้องเชื่อเรา แต่ให้ดูผลลัพธ์ที่แบรนด์เหล่านี้ได้รับจริงๆ
+                            จากกลยุทธ์ Tailor-made ของ Better Day Agency</p>
+                    </div>
+                    <button onclick="showBrandsModal()"
+                        class="bg-stone-900 text-white px-8 py-4 rounded-full font-bold hover:bg-brand-primary transition-all shadow-xl hover:shadow-brand-primary/30 flex items-center gap-2 whitespace-nowrap active:scale-95">
+                        <span>ดูแบรนด์ทั้งหมดกว่า 100+ แบรนด์</span>
+                        <span class="text-xl">↗</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Case 1 -->
+                    <div
+                        class="reveal group bg-stone-50 rounded-3xl overflow-hidden border border-stone-200 hover:border-brand-primary transition-all shadow-sm hover:shadow-2xl p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-4xl">💄</span>
+                            <span
+                                class="bg-brand-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Beauty</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-stone-900 mb-2">Aura Global</h3>
+                        <div class="bg-white rounded-2xl p-4 border border-stone-100 mt-4">
+                            <div class="text-brand-primary text-3xl font-black mb-1">+180%</div>
+                            <div class="text-stone-400 text-xs font-bold uppercase">Online Sales Growth</div>
+                        </div>
+                    </div>
+                    <!-- Case 2 -->
+                    <div
+                        class="reveal group bg-stone-50 rounded-3xl overflow-hidden border border-stone-200 hover:border-brand-primary transition-all shadow-sm hover:shadow-2xl p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-4xl">🏠</span>
+                            <span
+                                class="bg-brand-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Real
+                                Estate</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-stone-900 mb-2">The Urban Peak</h3>
+                        <div class="bg-white rounded-2xl p-4 border border-stone-100 mt-4">
+                            <div class="text-brand-primary text-3xl font-black mb-1">100% SOLD</div>
+                            <div class="text-stone-400 text-xs font-bold uppercase">Within 4 Months</div>
+                        </div>
+                    </div>
+                    <!-- Case 3 -->
+                    <div
+                        class="reveal group bg-stone-50 rounded-3xl overflow-hidden border border-stone-200 hover:border-brand-primary transition-all shadow-sm hover:shadow-2xl p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-4xl">🌱</span>
+                            <span
+                                class="bg-brand-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">SME</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-stone-900 mb-2">Glow Organic</h3>
+                        <div class="bg-white rounded-2xl p-4 border border-stone-100 mt-4">
+                            <div class="text-brand-primary text-3xl font-black mb-1">15X SCALE</div>
+                            <div class="text-stone-400 text-xs font-bold uppercase">Expansion Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curriculum -->
+        <section class="py-24 px-4 bg-brand-accent/50" id="curriculum">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl font-black text-stone-900 mb-6 uppercase tracking-tight">5 มิติการเรียนรู้ <span
+                            class="text-brand-primary">สู่นักปั้นแบรนด์</span></h2>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                    <button class="tab-btn tab-active px-6 py-3 rounded-full font-bold text-sm transition-all"
+                        data-tab="1">1. SOUL</button>
+                    <button
+                        class="tab-btn bg-white text-stone-600 px-6 py-3 rounded-full font-bold text-sm transition-all border border-stone-200 hover:border-brand-primary"
+                        data-tab="2">2. FACE</button>
+                    <button
+                        class="tab-btn bg-white text-stone-600 px-6 py-3 rounded-full font-bold text-sm transition-all border border-stone-200 hover:border-brand-primary"
+                        data-tab="3">3. BRAIN</button>
+                    <button
+                        class="tab-btn bg-white text-stone-600 px-6 py-3 rounded-full font-bold text-sm transition-all border border-stone-200 hover:border-brand-primary"
+                        data-tab="4">4. BODY</button>
+                    <button
+                        class="tab-btn bg-white text-stone-600 px-6 py-3 rounded-full font-bold text-sm transition-all border border-stone-200 hover:border-brand-primary"
+                        data-tab="5">5. FUTURE</button>
+                </div>
+                <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-2xl border border-stone-100 reveal"
+                    id="curriculum-content">
+                    <!-- Content Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- DNA Questions -->
+        <section class="py-24 px-4 bg-stone-900 text-white overflow-hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 uppercase">The DNA Blueprint</h2>
+                    <p class="text-red-200/50">ลองตอบคำถาม 3 ข้อนี้ ก่อนที่คุณจะเริ่มใช้เงินทำการตลาด</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="flip-card h-80 reveal" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner relative w-full h-full cursor-pointer">
+                            <div
+                                class="flip-card-front bg-brand-dark flex flex-col items-center justify-center p-8 text-center border border-white/10">
+                                <div class="text-5xl mb-6">🧬</div>
+                                <h3 class="text-2xl font-bold mb-2">1. The "Only One"</h3>
+                                <p class="text-red-200/40 text-xs uppercase tracking-widest mt-4">แตะเพื่อดูคำตอบ</p>
+                            </div>
+                            <div
+                                class="flip-card-back bg-brand-primary p-8 flex flex-col items-center justify-center text-center">
+                                <h4 class="font-black text-2xl mb-4">จุดเดียวที่เหนือกว่า</h4>
+                                <p class="text-sm text-red-100 leading-relaxed">ถ้าพรุ่งนี้สินค้าคุณหายไป
+                                    ลูกค้าจะเสียใจเรื่องอะไร? นั่นคือคุณค่าที่แท้จริง</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card h-80 reveal" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner relative w-full h-full cursor-pointer">
+                            <div
+                                class="flip-card-front bg-brand-dark flex flex-col items-center justify-center p-8 text-center border border-white/10">
+                                <div class="text-5xl mb-6">❤️</div>
+                                <h3 class="text-2xl font-bold mb-2">2. The "True Fan"</h3>
+                                <p class="text-red-200/40 text-xs uppercase tracking-widest mt-4">แตะเพื่อดูคำตอบ</p>
+                            </div>
+                            <div
+                                class="flip-card-back bg-brand-primary p-8 flex flex-col items-center justify-center text-center">
+                                <h4 class="font-black text-2xl mb-4">แฟนพันธุ์แท้</h4>
+                                <p class="text-sm text-red-100 leading-relaxed">
+                                    ใครคือคนที่ยอมจ่ายเงินซื้อซ้ำและพร้อมบอกต่อ? โฟกัสแค่คนกลุ่มนี้แล้วแบรนด์จะโตเอง</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card h-80 reveal" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner relative w-full h-full cursor-pointer">
+                            <div
+                                class="flip-card-front bg-brand-dark flex flex-col items-center justify-center p-8 text-center border border-white/10">
+                                <div class="text-5xl mb-6">🎯</div>
+                                <h3 class="text-2xl font-bold mb-2">3. Real Problem</h3>
+                                <p class="text-red-200/40 text-xs uppercase tracking-widest mt-4">แตะเพื่อดูคำตอบ</p>
+                            </div>
+                            <div
+                                class="flip-card-back bg-brand-primary p-8 flex flex-col items-center justify-center text-center">
+                                <h4 class="font-black text-2xl mb-4">ปัญหาที่แท้จริง</h4>
+                                <p class="text-sm text-red-100 leading-relaxed">ลูกค้าไม่ได้ซื้อที่ตัวสินค้า
+                                    แต่พวกเขาซื้อ "ทางออกของปัญหา" ที่คุณแก้ให้เขาได้ดีที่สุด</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-4 bg-white">
+            <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal">
+                    <h2 class="text-4xl md:text-5xl font-black text-stone-900 mb-8 leading-tight">YOUR <br/><span class="text-brand-primary uppercase">Transformation.</span></h2>
+                    <div class="space-y-4">
+                        <div class="p-6 bg-stone-50 rounded-2xl border-l-8 border-brand-primary">
+                            <h4 class="font-bold text-stone-900 mb-1">กลยุทธ์ที่แม่นยำขึ้น 200%</h4>
+                            <p class="text-stone-500 text-sm">ตัดสินใจทุกอย่างบนฐานข้อมูล</p>
+                        </div>
+                        <div class="p-6 bg-stone-50 rounded-2xl border-l-8 border-stone-300">
+                            <h4 class="font-bold text-stone-900 mb-1">สร้างแบรนด์พรีเมียม</h4>
+                            <p class="text-stone-500 text-sm">ยกระดับราคาสินค้าได้จริง</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full reveal">
+                    <div class="bg-white p-6 rounded-[2rem] shadow-2xl border border-stone-100 h-[400px]">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <footer class="bg-stone-900 py-24 px-4" id="enroll-section">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-6xl font-black text-white mb-8">พร้อมจะเปลี่ยนให้ทุกวัน <br/>กลายเป็น BETTER DAY หรือยัง?</h2>
+                <div class="bg-white/5 border border-white/10 p-10 rounded-[3rem] backdrop-blur-md mb-16">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div class="text-left text-white">
+                            <div class="text-brand-primary font-black text-4xl mb-1">พิเศษ! 12,900.-</div>
+                            <div class="text-white/40 text-sm line-through uppercase">ราคาปกติ 21,900.-</div>
+                        </div>
+                        <button onclick="showCheckout()" class="bg-brand-primary text-white px-12 py-6 rounded-full font-black text-2xl hover:bg-brand-hover transition-all shadow-2xl shadow-brand-primary/40 hover:scale-105 active:scale-95">จองสิทธิ์ของฉันตอนนี้</button>
+                    </div>
+                </div>
+                <div class="text-white/30 text-[10px] font-bold uppercase tracking-widest italic">&copy; 2026 BETTER DAY AGENCY CO., LTD.</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- CHECKOUT VIEW (Initially Hidden) -->
+    <div id="checkout-view" class="hidden-view min-h-screen bg-stone-50 py-12 px-4">
+        <div class="max-w-5xl mx-auto">
+            <button onclick="showLanding()" class="flex items-center gap-2 text-stone-500 hover:text-brand-primary font-bold mb-8 transition-colors">
+                <span>←</span> กลับสู่หน้าหลัก
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Order Summary -->
+                <div class="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-xl border border-stone-200">
+                    <h2 class="text-2xl font-black text-stone-900 mb-8 border-b border-stone-100 pb-4 uppercase">สรุปคำสั่งซื้อ</h2>
+                    
+                    <div class="flex gap-4 mb-8">
+                        <div class="w-20 h-20 bg-brand-primary rounded-2xl flex items-center justify-center text-white text-2xl font-bold">BD</div>
+                        <div>
+                            <h3 class="font-black text-stone-900 text-lg">High-Conversion Branding Course</h3>
+                            <p class="text-stone-400 text-sm">รุ่นปี 2026 (Unlimited Access)</p>
+                            <p class="text-brand-primary font-bold mt-1">12,900 บาท</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 border-t border-stone-100 pt-6">
+                        <div class="flex justify-between text-stone-600">
+                            <span>ราคาปกติ</span>
+                            <span class="line-through">21,900.-</span>
+                        </div>
+                        <div class="flex justify-between text-brand-primary font-bold">
+                            <span>ส่วนลด Early Bird (40%)</span>
+                            <span>- 9,000.-</span>
+                        </div>
+                        <div class="flex justify-between text-stone-900 font-black text-2xl pt-4 border-t border-stone-100">
+                            <span>ยอดชำระสุทธิ</span>
+                            <span>12,900.-</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 bg-brand-light/30 p-4 rounded-2xl flex items-center gap-3">
+                        <span class="text-2xl">⚡</span>
+                        <p class="text-brand-dark text-xs font-medium">คุณกำลังได้รับสิทธิ์ราคาพิเศษนี้ เนื่องจากมียอดว่างเหลือ <span class="font-black">5 ที่นั่งสุดท้าย</span></p>
+                    </div>
+                </div>
+
+                <!-- Payment Form -->
+                <div class="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-2xl border-2 border-brand-primary/10">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-2xl font-black text-stone-900 uppercase">ชำระผ่านบัตรเครดิต</h2>
+                        <div class="flex gap-2">
+                            <div class="w-8 h-5 bg-stone-200 rounded"></div>
+                            <div class="w-8 h-5 bg-stone-200 rounded"></div>
+                        </div>
+                    </div>
+
+                    <form id="payment-form" onsubmit="handlePayment(event)" class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-black text-stone-400 uppercase tracking-widest mb-2">ชื่อบนบัตร (Full Name)</label>
+                            <input type="text" required placeholder="JOHN DOE" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all font-bold uppercase placeholder:text-stone-300">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-black text-stone-400 uppercase tracking-widest mb-2">หมายเลขบัตร (Card Number)</label>
+                            <div class="relative">
+                                <input type="text" required maxlength="19" id="card-num" placeholder="0000 0000 0000 0000" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all font-bold placeholder:text-stone-300">
+                                <div class="absolute right-5 top-1/2 -translate-y-1/2 text-xl">💳</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-black text-stone-400 uppercase tracking-widest mb-2">วันหมดอายุ (MM/YY)</label>
+                                <input type="text" id="expiry-input" required maxlength="5" placeholder="MM/YY" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all font-bold placeholder:text-stone-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black text-stone-400 uppercase tracking-widest mb-2">CVV</label>
+                                <input type="password" required maxlength="4" placeholder="***" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all font-bold placeholder:text-stone-300">
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 mt-6">
+                            <div class="flex items-center h-5 mt-0.5">
+                                <input id="terms-checkbox" type="checkbox" required class="w-5 h-5 border border-stone-300 rounded bg-stone-50 focus:ring-3 focus:ring-brand-primary/20 accent-brand-primary cursor-pointer">
+                            </div>
+                            <label for="terms-checkbox" class="text-xs font-medium text-stone-500 leading-relaxed cursor-pointer">
+                                ข้าพเจ้ายืนยันความถูกต้องของข้อมูล และยอมรับ<a href="#" class="text-brand-primary underline">เงื่อนไขการให้บริการ</a> รวมถึงยินยอมให้นำข้อมูลไปประมวลผลการชำระเงินตามนโยบายความเป็นส่วนตัว
+                            </label>
+                        </div>
+
+                        <button type="submit" id="pay-btn" class="w-full bg-brand-primary text-white py-6 rounded-full font-black text-xl hover:bg-brand-hover transition-all shadow-xl shadow-brand-primary/30 mt-4 active:scale-95">
+                            ชำระเงิน 12,900.- ทันที
+                        </button>
+
+                        <div class="flex items-center justify-center gap-4 pt-4 grayscale opacity-50">
+                            <span class="text-[10px] font-bold text-stone-400">SECURED BY STRIPE & SSL</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Brands Modal (Hidden) -->
+    <div id="brands-modal" class="hidden fixed inset-0 z-[105] flex items-center justify-center bg-stone-900/90 p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-[2.5rem] w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl transform scale-95 transition-transform duration-300" id="brands-modal-content">
+            <div class="p-6 md:p-8 border-b border-stone-100 flex justify-between items-center shrink-0">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-stone-900 mb-2">ผลงานที่ผ่านมา (Our Portfolio)</h2>
+                    <p class="text-white font-bold text-sm bg-brand-primary inline-block px-4 py-1.5 rounded-full shadow-md">8 Years Experience driving superior results</p>
+                </div>
+                <button onclick="closeBrandsModal()" class="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center text-stone-500 hover:bg-brand-primary hover:text-white transition-colors text-xl font-bold active:scale-95">✕</button>
+            </div>
+            <div class="p-6 md:p-8 overflow-y-auto flex-1 bg-stone-50/80">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4" id="brands-grid">
+                    <!-- Brands will be injected here via JS -->
+                </div>
+            </div>
+            <div class="p-6 border-t border-stone-100 shrink-0 text-center bg-brand-dark rounded-b-[2.5rem] text-white">
+                <div class="font-black text-2xl mb-1">รับทำการตลาดออนไลน์.</div>
+                <div class="text-white/70 text-sm font-medium">บริษัท เบทเทอร์ เดย์ เอเจ็นซี่ จำกัด | Jutamanee Manissararas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal (Hidden) -->
+    <div id="success-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-stone-900/90 p-4 backdrop-blur-md">
+        <div class="bg-white rounded-[3rem] p-12 max-w-lg text-center shadow-2xl">
+            <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-5xl mx-auto mb-8 animate-bounce">✓</div>
+            <h2 class="text-4xl font-black text-stone-900 mb-4">ยินดีต้อนรับสู่ครอบครัว Better Day!</h2>
+            <p class="text-stone-500 mb-8 leading-relaxed">เราได้รับยอดชำระเรียบร้อยแล้ว รายละเอียดเบื้องต้นถูกส่งไปยังอีเมลของคุณแล้ว (ตรวจสอบใน Inbox หรือ Junk Mail)</p>
+            <button onclick="showAccountSetup()" class="bg-brand-primary text-white px-10 py-4 rounded-full font-black text-lg shadow-lg shadow-brand-primary/20 hover:scale-105 transition-all">ตั้งค่าบัญชีผู้เรียน</button>
+        </div>
+    </div>
+
+    <!-- Payment Confirmation Modal (Hidden) -->
+    <div id="payment-confirm-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-stone-900/90 p-4 backdrop-blur-md transition-opacity duration-300">
+        <div class="bg-white rounded-[2.5rem] p-8 md:p-10 max-w-md w-full text-center shadow-2xl transform scale-95 transition-transform duration-300" id="payment-confirm-content">
+            <div class="w-20 h-20 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 shadow-sm">🔒</div>
+            <h2 class="text-2xl font-black text-stone-900 mb-2">ยืนยันการชำระเงิน</h2>
+            <p class="text-stone-500 mb-6 text-sm leading-relaxed">กรุณาตรวจสอบข้อมูลให้ถูกต้อง คุณกำลังจะชำระเงินจำนวน <span class="font-black text-brand-primary text-lg">12,900 บาท</span><br>เพื่อเข้าเรียนหลักสูตร High-Conversion Branding Course</p>
+            <div class="flex flex-col gap-3">
+                <button onclick="processFinalPayment()" id="final-pay-btn" class="w-full bg-brand-primary text-white py-4 rounded-full font-black text-lg shadow-lg shadow-brand-primary/20 hover:scale-105 transition-all active:scale-95">ยืนยันและชำระเงิน</button>
+                <button onclick="closePaymentConfirm()" class="w-full bg-stone-100 text-stone-600 py-4 rounded-full font-bold text-lg hover:bg-stone-200 transition-all active:scale-95">ยกเลิก / กลับไปแก้ไขข้อมูล</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCOUNT SETUP VIEW (Initially Hidden) -->
+    <div id="account-setup-view" class="hidden-view min-h-screen bg-stone-50 py-12 px-4 flex items-center justify-center relative z-[105]">
+        <div class="max-w-md w-full bg-white rounded-[2.5rem] p-8 md:p-10 shadow-2xl border-2 border-brand-primary/10">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-brand-primary rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4 shadow-lg shadow-brand-primary/20">BD</div>
+                <h2 class="text-2xl font-black text-stone-900 mb-2">สร้างบัญชีผู้เรียน</h2>
+                <p class="text-stone-500 text-sm">ตั้งค่าชื่อผู้ใช้และรหัสผ่านเพื่อเข้าสู่ระบบเรียนในครั้งต่อไป</p>
+            </div>
+
+            <form id="setup-form" onsubmit="handleAccountSetup(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-black text-stone-400 uppercase tracking-widest mb-2">ชื่อผู้ใช้ (Username)</label>
+                    <input type="text" id="setup-username" required placeholder="เช่น johndoe99" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all font-bold text-stone-700">
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-stone-400 uppercase tracking-widest mb-2">รหัสผ่าน (Password)</label>
+                    <input type="password" id="setup-password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all font-bold text-stone-700">
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-stone-400 uppercase tracking-widest mb-2">ยืนยันรหัสผ่าน (Confirm Password)</label>
+                    <input type="password" id="setup-confirm" required minlength="6" placeholder="กรอกรหัสผ่านอีกครั้ง" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all font-bold text-stone-700">
+                </div>
+                
+                <p id="setup-error" class="text-brand-primary text-sm font-bold text-center hidden"></p>
+
+                <button type="submit" id="setup-btn" class="w-full bg-brand-primary text-white py-4 rounded-full font-black text-lg hover:bg-brand-hover transition-all shadow-xl shadow-brand-primary/30 mt-2 active:scale-95">
+                    เข้าสู่ห้องเรียน
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOGIN VIEW (Initially Hidden) -->
+    <div id="login-view" class="hidden-view min-h-screen bg-stone-50 py-12 px-4 flex items-center justify-center relative z-[105]">
+        <button onclick="showLanding()" class="absolute top-6 left-6 flex items-center gap-2 text-stone-500 hover:text-brand-primary font-bold transition-colors">
+            <span>←</span> กลับหน้าหลัก
+        </button>
+        <div class="max-w-md w-full bg-white rounded-[2.5rem] p-8 md:p-10 shadow-2xl border-2 border-brand-primary/10">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-brand-primary rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4 shadow-lg shadow-brand-primary/20">BD</div>
+                <h2 class="text-2xl font-black text-stone-900 mb-2">เข้าสู่ระบบห้องเรียน</h2>
+                <p class="text-stone-500 text-sm">ยินดีต้อนรับกลับมา! กรุณากรอกข้อมูลเพื่อเข้าเรียน</p>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-black text-stone-400 uppercase tracking-widest mb-2">ชื่อผู้ใช้ (Username)</label>
+                    <input type="text" id="login-username" required placeholder="กรอก Username ของคุณ" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all font-bold text-stone-700">
+                </div>
+                <div>
+                    <label class="block text-xs font-black text-stone-400 uppercase tracking-widest mb-2">รหัสผ่าน (Password)</label>
+                    <input type="password" id="login-password" required placeholder="กรอกรหัสผ่านของคุณ" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all font-bold text-stone-700">
+                </div>
+                
+                <button type="submit" id="login-btn" class="w-full bg-brand-primary text-white py-4 rounded-full font-black text-lg hover:bg-brand-hover transition-all shadow-xl shadow-brand-primary/30 mt-2 active:scale-95">
+                    เข้าสู่ระบบ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LEARNING VIEW (Course Player - Initially Hidden) -->
+    <div id="learning-view" class="hidden-view h-screen bg-stone-50 flex flex-col overflow-hidden fixed inset-0 z-[110]">
+        <!-- Navbar -->
+        <nav class="bg-white border-b border-stone-200 h-16 px-4 md:px-6 flex items-center justify-between shrink-0 z-10">
+            <div class="flex items-center gap-4">
+                <button onclick="showLanding()" class="text-stone-400 hover:text-brand-primary font-bold transition-colors text-sm">← กลับหน้าหลัก</button>
+                <div class="h-6 w-px bg-stone-200 hidden sm:block"></div>
+                <div class="font-bold text-stone-900 truncate hidden sm:block">High-Conversion Branding Course</div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:block text-right">
+                    <div class="text-[10px] font-black text-stone-400 uppercase tracking-widest">ความคืบหน้าของคุณ</div>
+                    <div class="w-32 h-2 bg-stone-100 rounded-full mt-1 overflow-hidden">
+                        <div class="h-full bg-brand-primary w-[15%]"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 md:gap-4">
+                    <div class="w-9 h-9 bg-brand-dark rounded-full flex items-center justify-center text-white text-xs font-bold shadow-md">JD</div>
+                    <button onclick="logout()" class="text-xs font-bold text-stone-600 hover:text-brand-primary transition-colors flex items-center gap-1 bg-stone-100 hover:bg-red-50 px-3 py-2 rounded-full border border-stone-200 hover:border-red-200">
+                        <span class="hidden sm:inline">ออกจากระบบ</span>
+                        <span class="sm:hidden">🚪</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="flex flex-col md:flex-row flex-1 overflow-hidden relative">
+            <!-- Video Player Area -->
+            <main class="flex-1 bg-stone-50 overflow-y-auto p-4 md:p-6 lg:p-8 flex flex-col">
+                <div class="max-w-5xl mx-auto w-full">
+                    <!-- Video Container -->
+                    <div class="w-full aspect-video bg-stone-900 rounded-3xl shadow-xl relative flex items-center justify-center group cursor-pointer overflow-hidden border border-stone-200/50">
+                        <div class="absolute inset-0 bg-brand-dark/20 mix-blend-multiply"></div>
+                        <!-- Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center z-20">
+                            <div class="w-20 h-20 bg-brand-primary/90 text-white rounded-full flex items-center justify-center text-3xl pl-2 shadow-2xl group-hover:scale-110 group-hover:bg-brand-primary transition-all backdrop-blur-md">
+                                ▶
+                            </div>
+                        </div>
+                        <!-- Fake Video Progress Bar -->
+                        <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/20 z-20">
+                            <div class="h-full bg-brand-primary w-1/3 relative">
+                                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow"></div>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-6 text-white font-bold text-lg drop-shadow-md z-10 hidden sm:block">
+                            1.1 Branding vs Marketing ความต่างที่ต้องรู้ก่อนเริ่ม
+                        </div>
+                    </div>
+
+                    <!-- Lesson Info -->
+                    <div class="mt-8 bg-white p-6 md:p-10 rounded-[2.5rem] shadow-sm border border-stone-100">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="bg-brand-light text-brand-dark px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest">Module 1: The Soul</span>
+                            <span class="text-stone-400 text-sm font-medium flex items-center gap-1">⏱ 15:24 นาที</span>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-black text-stone-900 mb-6">Branding vs Marketing ความต่างที่ต้องรู้ก่อนเริ่ม</h1>
+                        
+                        <div class="prose prose-stone max-w-none text-stone-600 leading-relaxed">
+                            <p class="text-lg">ในบทเรียนนี้ เราจะมาทำความเข้าใจแก่นที่สำคัญที่สุดก่อนจะเริ่มสร้างแบรนด์ นั่นคือความแตกต่างระหว่าง <strong>การสร้างแบรนด์ (Branding)</strong> และ <strong>การทำการตลาด (Marketing)</strong></p>
+                            <div class="bg-stone-50 p-6 rounded-2xl border-l-4 border-brand-primary my-6">
+                                <ul class="space-y-3 mb-0 text-stone-700 font-medium">
+                                    <li class="flex gap-3"><span class="text-brand-primary">●</span> Marketing คือการทำให้คนรู้จักและซื้อ (เกมระยะสั้น)</li>
+                                    <li class="flex gap-3"><span class="text-brand-primary">●</span> Branding คือการทำให้คนรักและภักดี (เกมระยะยาว)</li>
+                                </ul>
+                            </div>
+                            <p>หากคุณมีแค่การตลาด คุณจะต้องลดราคาแข่งกับคนอื่นไปตลอดชีวิต แต่ถ้าคุณมีแบรนด์ที่แข็งแกร่ง ลูกค้าจะยอมจ่ายแพงกว่าเพื่อซื้อจากคุณ</p>
+                        </div>
+
+                        <!-- Attachments -->
+                        <div class="mt-10 pt-8 border-t border-stone-100">
+                            <h3 class="font-black text-stone-900 mb-4 uppercase text-sm">ดาวน์โหลดเอกสารประกอบการเรียน</h3>
+                            <a href="#" class="flex items-center gap-4 p-4 rounded-2xl border border-stone-200 hover:border-brand-primary hover:shadow-md transition-all w-full sm:w-auto sm:inline-flex group bg-stone-50 hover:bg-white">
+                                <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">📄</div>
+                                <div>
+                                    <div class="font-bold text-stone-900 text-sm group-hover:text-brand-primary transition-colors">Worksheet_M1_Soul.pdf</div>
+                                    <div class="text-xs text-stone-400 font-medium mt-0.5">PDF Document • 2.4 MB</div>
+                                </div>
+                                <div class="ml-auto sm:ml-8 w-8 h-8 rounded-full bg-stone-200 flex items-center justify-center text-stone-500 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                                    ↓
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Sidebar Curriculum -->
+            <aside class="w-full md:w-80 lg:w-96 bg-white border-l border-stone-200 flex flex-col h-[40vh] md:h-auto shrink-0 z-20 shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)] md:shadow-none order-first md:order-last">
+                <div class="p-6 border-b border-stone-100 bg-stone-50/50 flex justify-between items-center shrink-0">
+                    <div>
+                        <h2 class="font-black text-xl text-stone-900">เนื้อหาหลักสูตร</h2>
+                        <p class="text-xs font-bold text-stone-400 uppercase tracking-widest mt-1">2 / 15 บทเรียนเสร็จสิ้น</p>
+                    </div>
+                </div>
+                
+                <div class="flex-1 overflow-y-auto">
+                    <!-- Module 1 -->
+                    <div class="border-b border-stone-100">
+                        <button class="w-full text-left p-5 hover:bg-stone-50 transition-colors flex justify-between items-center group bg-brand-light/20">
+                            <div>
+                                <div class="text-[10px] font-black text-brand-primary uppercase tracking-widest mb-1">Module 1</div>
+                                <div class="font-bold text-stone-900 text-lg">The Soul</div>
+                            </div>
+                            <span class="text-brand-primary transform rotate-180 transition-transform text-sm">▼</span>
+                        </button>
+                        <div class="bg-white py-2">
+                            <!-- Active Lesson -->
+                            <button class="w-full text-left p-4 pl-8 flex gap-4 hover:bg-stone-50 transition-colors relative group">
+                                <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-primary rounded-r-full"></div>
+                                <div class="w-6 h-6 rounded-full border-2 border-brand-primary flex-shrink-0 flex items-center justify-center mt-0.5 bg-brand-light">
+                                    <div class="w-2.5 h-2.5 bg-brand-primary rounded-full"></div>
+                                </div>
+                                <div>
+                                    <div class="font-black text-brand-primary text-sm leading-tight">1.1 Branding vs Marketing</div>
+                                    <div class="text-xs text-stone-400 font-medium mt-1">กำลังเรียน • 15:24</div>
+                                </div>
+                            </button>
+                            <!-- Incomplete Lesson -->
+                            <button class="w-full text-left p-4 pl-8 flex gap-4 hover:bg-stone-50 transition-colors group">
+                                <div class="w-6 h-6 rounded-full border-2 border-stone-300 flex-shrink-0 mt-0.5 group-hover:border-brand-primary transition-colors"></div>
+                                <div>
+                                    <div class="font-bold text-stone-600 text-sm leading-tight group-hover:text-stone-900 transition-colors">1.2 Finding Business Soul</div>
+                                    <div class="text-xs text-stone-400 font-medium mt-1">22:10</div>
+                                </div>
+                            </button>
+                            <!-- Incomplete Lesson -->
+                            <button class="w-full text-left p-4 pl-8 flex gap-4 hover:bg-stone-50 transition-colors group">
+                                <div class="w-6 h-6 rounded-full border-2 border-stone-300 flex-shrink-0 mt-0.5 group-hover:border-brand-primary transition-colors"></div>
+                                <div>
+                                    <div class="font-bold text-stone-600 text-sm leading-tight group-hover:text-stone-900 transition-colors">1.3 Unique Strength Positioning</div>
+                                    <div class="text-xs text-stone-400 font-medium mt-1">18:45</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Module 2 -->
+                    <div class="border-b border-stone-100">
+                        <button class="w-full text-left p-5 hover:bg-stone-50 transition-colors flex justify-between items-center group">
+                            <div>
+                                <div class="text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">Module 2</div>
+                                <div class="font-bold text-stone-600 text-lg group-hover:text-stone-900 transition-colors">The Face</div>
+                            </div>
+                            <span class="text-stone-300 transition-transform text-sm">▼</span>
+                        </button>
+                    </div>
+
+                    <!-- Module 3 -->
+                    <div class="border-b border-stone-100">
+                        <button class="w-full text-left p-5 hover:bg-stone-50 transition-colors flex justify-between items-center group">
+                            <div>
+                                <div class="text-[10px] font-black text-stone-400 uppercase tracking-widest mb-1">Module 3</div>
+                                <div class="font-bold text-stone-600 text-lg group-hover:text-stone-900 transition-colors">The Brain</div>
+                            </div>
+                            <span class="text-stone-300 transition-transform text-sm">▼</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        // Module Data for Tabs
+        const moduleData = {
+            1: { title: "Module 1: The Soul", icon: "🧬", desc: "ขุด DNA แบรนด์ให้ลึกถึงราก", lessons: ["Branding vs Marketing", "Finding Business Soul", "Unique Strength Positioning"] },
+            2: { title: "Module 2: The Face", icon: "🎭", desc: "เปลี่ยน DNA ให้เป็นงานดีไซน์", lessons: ["Visual Psychology", "Designer Briefing", "Omnichannel Mood & Tone"] },
+            3: { title: "Module 3: The Brain", icon: "🧠", desc: "วางกลยุทธ์ด้วยข้อมูล (Data)", lessons: ["Lean Data Collection", "Business Metrics (ROI/CPA)", "Competitor Gap Analysis"] },
+            4: { title: "Module 4: The Body", icon: "🏃♂️", desc: "Performance & Action", lessons: ["Marketing Funnels", "Copywriting That Sells", "Media Buying Basics"] },
+            5: { title: "Module 5: The Future", icon: "🔮", desc: "ความยั่งยืนและการเติบโต", lessons: ["CRM Strategy", "Growth Reporting", "AI-Integrated Branding"] }
+        };
+
+        function renderTab(id) {
+            const container = document.getElementById('curriculum-content');
+            const data = moduleData[id];
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center gap-8 mb-10 animate-[fadeIn_0.5s_ease-out]">
+                    <div class="w-20 h-20 bg-brand-accent rounded-3xl flex items-center justify-center text-4xl border border-brand-primary/10">${data.icon}</div>
+                    <div>
+                        <h3 class="text-4xl font-black text-stone-900 mb-2">${data.title}</h3>
+                        <p class="text-stone-500 font-bold uppercase tracking-widest text-sm">${data.desc}</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${data.lessons.map(l => `<div class="p-6 bg-stone-50 rounded-2xl font-bold text-stone-700">● ${l}</div>`).join('')}
+                </div>
+            `;
+        }
+
+        // View Switching Logic
+        function showCheckout() {
+            document.getElementById('landing-view').classList.add('hidden-view');
+            document.getElementById('checkout-view').classList.remove('hidden-view');
+            document.getElementById('account-setup-view').classList.add('hidden-view');
+            document.getElementById('login-view').classList.add('hidden-view');
+            document.getElementById('urgency-bar').classList.add('hidden'); // Hide bar to focus on payment
+            window.scrollTo(0, 0);
+        }
+
+        function showLanding() {
+            document.getElementById('checkout-view').classList.add('hidden-view');
+            document.getElementById('learning-view').classList.add('hidden-view');
+            document.getElementById('account-setup-view').classList.add('hidden-view');
+            document.getElementById('login-view').classList.add('hidden-view');
+            document.getElementById('landing-view').classList.remove('hidden-view');
+            document.getElementById('urgency-bar').classList.remove('hidden');
+            document.body.style.overflow = 'auto'; // Restore scroll
+            window.scrollTo(0, 0);
+        }
+
+        function showAccountSetup() {
+            document.getElementById('success-modal').classList.add('hidden');
+            document.getElementById('checkout-view').classList.add('hidden-view');
+            document.getElementById('account-setup-view').classList.remove('hidden-view');
+            document.getElementById('login-view').classList.add('hidden-view');
+            window.scrollTo(0, 0);
+        }
+
+        function showLogin() {
+            document.getElementById('landing-view').classList.add('hidden-view');
+            document.getElementById('checkout-view').classList.add('hidden-view');
+            document.getElementById('account-setup-view').classList.add('hidden-view');
+            document.getElementById('learning-view').classList.add('hidden-view');
+            document.getElementById('urgency-bar').classList.add('hidden');
+            
+            document.getElementById('login-view').classList.remove('hidden-view');
+            document.body.style.overflow = 'auto';
+            window.scrollTo(0, 0);
+        }
+
+        function showLearning() {
+            // Hide everything else
+            document.getElementById('success-modal').classList.add('hidden');
+            document.getElementById('landing-view').classList.add('hidden-view');
+            document.getElementById('checkout-view').classList.add('hidden-view');
+            document.getElementById('account-setup-view').classList.add('hidden-view');
+            document.getElementById('login-view').classList.add('hidden-view');
+            document.getElementById('urgency-bar').classList.add('hidden');
+            
+            // Show learning view and lock body scroll to prevent double scrollbars
+            document.getElementById('learning-view').classList.remove('hidden-view');
+            document.body.style.overflow = 'hidden'; 
+            window.scrollTo(0, 0);
+        }
+
+        function showBrandsModal() {
+            const modal = document.getElementById('brands-modal');
+            const content = document.getElementById('brands-modal-content');
+            modal.classList.remove('hidden');
+            
+            // Trigger animation
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBrandsModal() {
+            const modal = document.getElementById('brands-modal');
+            const content = document.getElementById('brands-modal-content');
+            
+            // Reverse animation
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                // Restore scroll only if not in learning view
+                if(document.getElementById('learning-view').classList.contains('hidden-view')){
+                    document.body.style.overflow = 'auto';
+                }
+            }, 300);
+        }
+
+        function logout() {
+            // เคลียร์ค่าที่พิมพ์ค้างไว้และพากลับไปหน้า Login
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            showLogin();
+        }
+
+        // Fake Payment Handling
+        function handlePayment(e) {
+            e.preventDefault();
+            
+            // เปิด Modal ยืนยันการชำระเงินเพื่อความปลอดภัยอีกขั้น
+            const modal = document.getElementById('payment-confirm-modal');
+            const content = document.getElementById('payment-confirm-content');
+            modal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closePaymentConfirm() {
+            const modal = document.getElementById('payment-confirm-modal');
+            const content = document.getElementById('payment-confirm-content');
+            
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function processFinalPayment() {
+            const finalBtn = document.getElementById('final-pay-btn');
+            finalBtn.innerText = "กำลังประมวลผล...";
+            finalBtn.disabled = true;
+            finalBtn.classList.add('opacity-50');
+            
+            // เปลี่ยนสถานะปุ่มหลักด้วยเผื่อผู้ใช้สังเกตเห็น
+            const mainBtn = document.getElementById('pay-btn');
+            mainBtn.innerText = "กำลังประมวลผล...";
+            mainBtn.disabled = true;
+            
+            setTimeout(() => {
+                // ปิดหน้าต่างยืนยัน และแสดงหน้าต่างสำเร็จ
+                document.getElementById('payment-confirm-modal').classList.add('hidden');
+                document.getElementById('success-modal').classList.remove('hidden');
+                
+                // คืนค่าปุ่ม
+                finalBtn.innerText = "ยืนยันและชำระเงิน";
+                finalBtn.disabled = false;
+                finalBtn.classList.remove('opacity-50');
+                
+                mainBtn.innerText = "ชำระเงิน 12,900.- ทันที";
+                mainBtn.disabled = false;
+            }, 2000);
+        }
+
+        function handleAccountSetup(e) {
+            e.preventDefault();
+            const pass = document.getElementById('setup-password').value;
+            const confirm = document.getElementById('setup-confirm').value;
+            const errorEl = document.getElementById('setup-error');
+
+            if (pass !== confirm) {
+                errorEl.innerText = '⚠️ รหัสผ่านไม่ตรงกัน กรุณาลองใหม่';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            errorEl.classList.add('hidden');
+            const btn = document.getElementById('setup-btn');
+            btn.innerText = "กำลังสร้างบัญชี...";
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            // Simulate API processing delay
+            setTimeout(() => {
+                showLearning();
+                // Reset form state
+                btn.innerText = "เข้าสู่ห้องเรียน";
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }, 1000);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('login-btn');
+            btn.innerText = "กำลังเข้าสู่ระบบ...";
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            // Simulate API logic
+            setTimeout(() => {
+                showLearning();
+                // Reset button
+                btn.innerText = "เข้าสู่ระบบ";
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }, 1000);
+        }
+
+        // Initialize Everything
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTab(1);
+            
+            // Populate Brands from the provided image
+            const brands = [
+                "AIS", "TOYOTA", "Eucerin", "Index livingmall", "HomePro",
+                "SuperRich", "DONKI", "Levi's", "Kiehl's", "NaRaYa", "BLACKMORES", "OMRON",
+                "IN2IT", "U-STAR", "ISUZU", "ตราสามม้า", "SAMSUNG", "BMW",
+                "MyFOOD", "VitalKlares", "SCITU", "COMPUTER SCIENCE", "REO's deli", "ทำวิชา", "GET", "tcp", "KID", "WASH LOFT",
+                "Goldberry", "DARA", "BAGNIFIQUE", "SPACE CONDOMINIUM", "COMMERZY", "LAE", "WEALTH DYNAMICS", "GENIUS SCHOOL",
+                "GIZEL", "Ready Senior", "DBT", "ABSOLUTE EVENT", "CHIX DIAMOND", "RICHCARS", "RESETO",
+                "IG Classroom", "OSTO", "MINI LENS", "VANDA LENS", "INKLE", "DREAM", "DESAY", "SENYANG"
+            ];
+            
+            const brandsGrid = document.getElementById('brands-grid');
+            if(brandsGrid) {
+                brandsGrid.innerHTML = brands.map(brand => `
+                    <div class="bg-white border border-stone-200 rounded-2xl p-4 flex items-center justify-center text-center font-bold text-stone-700 text-sm hover:border-brand-primary hover:text-brand-primary hover:shadow-lg transition-all cursor-default group h-16 shadow-sm">
+                        <span class="group-hover:scale-110 transition-transform">${brand}</span>
+                    </div>
+                `).join('');
+            }
+
+            // Timer Logic
+            let time = 15 * 60;
+            setInterval(() => {
+                const min = Math.floor(time / 60);
+                const sec = time % 60;
+                document.getElementById('timer').innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+                if (time > 0) time--;
+            }, 1000);
+
+            // Tab Switching
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active', 'bg-brand-primary', 'text-white'));
+                    btn.classList.add('tab-active');
+                    renderTab(btn.dataset.tab);
+                });
+            });
+
+            // Scroll Reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Radar Chart
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Branding', 'Data', 'Ads', 'Strategy', 'CRM'],
+                    datasets: [
+                        { label: 'ก่อนเรียน', data: [30, 20, 40, 25, 20], backgroundColor: 'rgba(28, 25, 23, 0.1)', borderColor: 'rgba(28, 25, 23, 0.4)', borderWidth: 1 },
+                        { label: 'หลังเรียน', data: [95, 88, 92, 90, 85], backgroundColor: 'rgba(220, 38, 38, 0.4)', borderColor: '#dc2626', borderWidth: 3 }
+                    ]
+                },
+                options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+
+            // Expiry Date Auto-slash
+            const expiryInput = document.getElementById('expiry-input');
+            if(expiryInput) {
+                expiryInput.addEventListener('input', (e) => {
+                    let v = e.target.value.replace(/\D/g, '');
+                    if (v.length > 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+                    e.target.value = v;
+                });
+            }
+
+            // Card Number Spacing
+            const cardNumInput = document.getElementById('card-num');
+            if(cardNumInput) {
+                cardNumInput.addEventListener('input', (e) => {
+                    let v = e.target.value.replace(/\D/g, '');
+                    let parts = [];
+                    for (let i = 0; i < v.length; i += 4) {
+                        parts.push(v.substring(i, i + 4));
+                    }
+                    e.target.value = parts.join(' ').trim();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
